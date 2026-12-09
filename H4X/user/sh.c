@@ -65,6 +65,7 @@ static void help(void) {
   uputs("  cd PATH         change directory\n");
   uputs("  pwd             print the current directory\n");
   uputs("\nProcesses and time:\n");
+  uputs("  getppid         print parent process ID\n");
   uputs("  ps              list processes\n");
   uputs("  sleep TICKS     pause this shell for timer ticks\n");
   uputs("  uptime          print elapsed timer ticks\n");
@@ -200,6 +201,8 @@ void sh_main(void) {
       }
     } else if (!ustrcmp(argv[0], "uptime")) {
       uprintf("%d ticks\n", uptime());
+    } else if (!ustrcmp(argv[0], "getppid")){
+      uprintf("%d\n", getppid());
     } else uprintf("unknown command: %s\n", argv[0]);
   }
 }
